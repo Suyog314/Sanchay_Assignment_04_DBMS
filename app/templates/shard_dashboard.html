@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Shard Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>🗂️ Database Shard Dashboard</h2>
+  <p class="text-muted">Assignment 4 – Hash-based sharding on <code>member_id % 3</code></p>
+
+  <!-- Shard Health -->
+  <div class="card mb-4">
+    <div class="card-header fw-bold">Shard Node Health</div>
+    <div class="card-body">
+      <div class="row">
+        {% for shard_id in range(num_shards) %}
+        {% set status = health[shard_id] %}
+        <div class="col-md-4 mb-2">
+          <div class="p-3 border rounded {% if status == 'up' %}border-success bg-light{% else %}border-danger bg-warning-subtle{% endif %}">
+            <h5 class="mb-1">Shard {{ shard_id }}</h5>
+            <small class="text-muted">
+              {% if shard_id == 0 %}Port 8081{% elif shard_id == 1 %}Port 8082{% else %}Port 8083{% endif %}
+              &nbsp;·&nbsp;
+              member_id % 3 == {{ shard_id }}
+            </small>
+            <br>
+            <span class="badge {% if status == 'up' %}bg-success{% else %}bg-danger{% endif %} mt-2">
+              {{ status }}
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Distribution -->
+  <div class="card mb-4">
+    <div class="card-header fw-bold">Data Distribution Across Shards</div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-sm text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Table</th>
+            {% for shard_id in range(num_shards) %}
+            <th>shard_{{ shard_id }}</th>
+            {% endfor %}
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for table in tables %}
+          <tr>
+            <td class="text-start fw-semibold">{{ table }}</td>
+            {% for shard_id in range(num_shards) %}
+            <td>{{ distribution[table][shard_id] }}</td>
+            {% endfor %}
+            <td class="fw-bold">
+              {% set row_total = distribution[table].values() | list %}
+              {% set sum = namespace(val=0) %}
+              {% for v in row_total %}
+                {% if v is number %}{% set sum.val = sum.val + v %}{% endif %}
+              {% endfor %}
+              {{ sum.val }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Routing Formula -->
+  <div class="card mb-4">
+    <div class="card-header fw-bold">Shard Routing Formula</div>
+    <div class="card-body">
+      <p><strong>Shard Key:</strong> <code>member_id</code></p>
+      <p><strong>Strategy:</strong> Hash-based  →  <code>shard_id = member_id % 3</code></p>
+      <table class="table table-sm table-striped w-auto">
+        <thead><tr><th>Table</th><th>Shard Key Used</th></tr></thead>
+        <tbody>
+          <tr><td>Members</td><td>member_id</td></tr>
+          <tr><td>Products</td><td>seller_id (owner of the listing)</td></tr>
+          <tr><td>TransactionHistory</td><td>buyer_id (initiating party)</td></tr>
+          <tr><td>Demands</td><td>member_id</td></tr>
+          <tr><td>Bargaining_Proposals</td><td>buyer_id</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="card">
+    <div class="card-header fw-bold">API Endpoints</div>
+    <div class="card-body">
+      <ul>
+        <li><code>GET  /shard/marketplace</code> – scatter-gather all shards</li>
+        <li><code>GET  /shard/my-listings?seller_id=N</code> – single-shard lookup</li>
+        <li><code>POST /shard/products</code> – insert to correct shard</li>
+        <li><code>GET  /shard/products/range?min_price=&max_price=</code> – range query</li>
+        <li><code>GET  /shard/my-transactions?member_id=N&role=buyer</code></li>
+        <li><code>GET  /shard/admin/health</code> – node health check</li>
+        <li><code>GET  /shard/admin/distribution</code> – row counts per shard</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

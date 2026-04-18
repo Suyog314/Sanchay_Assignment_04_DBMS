@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-04-05T15:01:46.822645",
+  "generated_at": "2026-04-05T17:20:48.249774",
   "system": "Campus Trading Platform",
   "module": "Module B \u2013 Multi-User Behaviour & Stress Testing",
   "scripts_run": [
     {
       "script": "test_1_concurrency.py",
       "success": true,
-      "elapsed_sec": 37.9
+      "elapsed_sec": 43.5
     },
     {
       "script": "test_2_race_conditions.py",
       "success": true,
-      "elapsed_sec": 105.7
+      "elapsed_sec": 115.7
     },
     {
       "script": "test_3_failure_simulation.py",
       "success": true,
-      "elapsed_sec": 95.0
+      "elapsed_sec": 96.9
     },
     {
       "script": "test_5_acid_verification.py",
       "success": true,
-      "elapsed_sec": 141.5
+      "elapsed_sec": 146.3
     }
   ],
   "test_results": {
@@ -32,63 +32,37 @@
           "total": 45,
           "successes": 45,
           "failures": 0,
-          "avg_ms": 2055.9,
-          "min_ms": 2024.0,
-          "max_ms": 2153.2,
-          "wall_time_sec": 17.32
+          "avg_ms": 2158.9,
+          "min_ms": 2070.5,
+          "max_ms": 2455.2,
+          "wall_time_sec": 18.39
         },
         "concurrent_writes": {
           "test": "Concurrent Writes",
           "total": 6,
           "successes": 6,
           "failures": 0,
-          "avg_ms": 4090.4,
-          "min_ms": 4053.8,
-          "max_ms": 4130.1
+          "avg_ms": 4240.3,
+          "min_ms": 4175.0,
+          "max_ms": 4273.8
         }
       },
       "raw": {
         "concurrent_reads": [
           {
-            "user": "usera@example.com",
-            "action": "browse_marketplace",
-            "iteration": 1,
-            "status_code": 200,
-            "elapsed_ms": 2042.67,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "view_transactions",
-            "iteration": 1,
-            "status_code": 200,
-            "elapsed_ms": 2036.05,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "browse_marketplace",
-            "iteration": 1,
-            "status_code": 200,
-            "elapsed_ms": 2042.92,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 1,
-            "status_code": 200,
-            "elapsed_ms": 2077.82,
-            "success": true
-          },
-          {
             "user": "userc@example.com",
-            "action": "product_detail",
-            "product_id": 194,
+            "action": "browse_marketplace",
             "iteration": 1,
             "status_code": 200,
-            "elapsed_ms": 2072.67,
+            "elapsed_ms": 2131.44,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "browse_marketplace",
+            "iteration": 1,
+            "status_code": 200,
+            "elapsed_ms": 2230.34,
             "success": true
           },
           {
@@ -96,7 +70,42 @@
             "action": "view_transactions",
             "iteration": 1,
             "status_code": 200,
-            "elapsed_ms": 2110.94,
+            "elapsed_ms": 2341.44,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 1,
+            "status_code": 200,
+            "elapsed_ms": 2434.51,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 1,
+            "status_code": 200,
+            "elapsed_ms": 2357.55,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 1,
+            "status_code": 200,
+            "elapsed_ms": 2362.16,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "view_transactions",
+            "iteration": 1,
+            "status_code": 200,
+            "elapsed_ms": 2455.22,
             "success": true
           },
           {
@@ -104,91 +113,15 @@
             "action": "view_transactions",
             "iteration": 1,
             "status_code": 200,
-            "elapsed_ms": 2153.21,
+            "elapsed_ms": 2336.13,
             "success": true
           },
           {
             "user": "userb@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 1,
-            "status_code": 200,
-            "elapsed_ms": 2113.51,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
             "action": "browse_marketplace",
             "iteration": 1,
             "status_code": 200,
-            "elapsed_ms": 2098.6,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "view_transactions",
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2051.46,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "browse_marketplace",
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2077.06,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "browse_marketplace",
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2061.28,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2059.73,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2063.08,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2047.59,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
-            "action": "view_transactions",
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2046.83,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "view_transactions",
-            "iteration": 2,
-            "status_code": 200,
-            "elapsed_ms": 2030.64,
+            "elapsed_ms": 2422.73,
             "success": true
           },
           {
@@ -196,33 +129,82 @@
             "action": "browse_marketplace",
             "iteration": 2,
             "status_code": 200,
-            "elapsed_ms": 2058.8,
+            "elapsed_ms": 2123.16,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "browse_marketplace",
+            "iteration": 2,
+            "status_code": 200,
+            "elapsed_ms": 2118.72,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "view_transactions",
+            "iteration": 2,
+            "status_code": 200,
+            "elapsed_ms": 2070.46,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 2,
+            "status_code": 200,
+            "elapsed_ms": 2106.18,
             "success": true
           },
           {
             "user": "userc@example.com",
             "action": "product_detail",
-            "product_id": 194,
-            "iteration": 3,
+            "product_id": 215,
+            "iteration": 2,
             "status_code": 200,
-            "elapsed_ms": 2023.99,
+            "elapsed_ms": 2101.25,
             "success": true
           },
           {
             "user": "usera@example.com",
             "action": "product_detail",
-            "product_id": 194,
-            "iteration": 3,
+            "product_id": 215,
+            "iteration": 2,
             "status_code": 200,
-            "elapsed_ms": 2052.85,
+            "elapsed_ms": 2117.75,
             "success": true
           },
           {
             "user": "usera@example.com",
             "action": "view_transactions",
+            "iteration": 2,
+            "status_code": 200,
+            "elapsed_ms": 2101.11,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "view_transactions",
+            "iteration": 2,
+            "status_code": 200,
+            "elapsed_ms": 2112.87,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "browse_marketplace",
+            "iteration": 2,
+            "status_code": 200,
+            "elapsed_ms": 2144.66,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "browse_marketplace",
             "iteration": 3,
             "status_code": 200,
-            "elapsed_ms": 2038.36,
+            "elapsed_ms": 2108.62,
             "success": true
           },
           {
@@ -230,7 +212,58 @@
             "action": "browse_marketplace",
             "iteration": 3,
             "status_code": 200,
-            "elapsed_ms": 2037.61,
+            "elapsed_ms": 2112.1,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 3,
+            "status_code": 200,
+            "elapsed_ms": 2087.12,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "view_transactions",
+            "iteration": 3,
+            "status_code": 200,
+            "elapsed_ms": 2077.5,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 3,
+            "status_code": 200,
+            "elapsed_ms": 2089.44,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 3,
+            "status_code": 200,
+            "elapsed_ms": 2109.98,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "view_transactions",
+            "iteration": 3,
+            "status_code": 200,
+            "elapsed_ms": 2087.17,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "view_transactions",
+            "iteration": 3,
+            "status_code": 200,
+            "elapsed_ms": 2128.77,
             "success": true
           },
           {
@@ -238,66 +271,15 @@
             "action": "browse_marketplace",
             "iteration": 3,
             "status_code": 200,
-            "elapsed_ms": 2053.64,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 3,
-            "status_code": 200,
-            "elapsed_ms": 2029.59,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
-            "action": "view_transactions",
-            "iteration": 3,
-            "status_code": 200,
-            "elapsed_ms": 2030.88,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "view_transactions",
-            "iteration": 3,
-            "status_code": 200,
-            "elapsed_ms": 2029.29,
+            "elapsed_ms": 2118.58,
             "success": true
           },
           {
             "user": "userc@example.com",
             "action": "browse_marketplace",
-            "iteration": 3,
-            "status_code": 200,
-            "elapsed_ms": 2058.15,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
-            "action": "product_detail",
-            "product_id": 194,
             "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2055.35,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 4,
-            "status_code": 200,
-            "elapsed_ms": 2048.95,
-            "success": true
-          },
-          {
-            "user": "usera@example.com",
-            "action": "view_transactions",
-            "iteration": 4,
-            "status_code": 200,
-            "elapsed_ms": 2033.07,
+            "elapsed_ms": 2103.4,
             "success": true
           },
           {
@@ -305,24 +287,7 @@
             "action": "browse_marketplace",
             "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2043.82,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 4,
-            "status_code": 200,
-            "elapsed_ms": 2052.34,
-            "success": true
-          },
-          {
-            "user": "userb@example.com",
-            "action": "browse_marketplace",
-            "iteration": 4,
-            "status_code": 200,
-            "elapsed_ms": 2046.11,
+            "elapsed_ms": 2118.34,
             "success": true
           },
           {
@@ -330,66 +295,66 @@
             "action": "view_transactions",
             "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2025.39,
+            "elapsed_ms": 2082.79,
             "success": true
           },
           {
             "user": "userb@example.com",
-            "action": "view_transactions",
-            "iteration": 4,
-            "status_code": 200,
-            "elapsed_ms": 2071.36,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
-            "action": "browse_marketplace",
-            "iteration": 4,
-            "status_code": 200,
-            "elapsed_ms": 2073.71,
-            "success": true
-          },
-          {
-            "user": "userc@example.com",
             "action": "product_detail",
-            "product_id": 194,
-            "iteration": 5,
+            "product_id": 215,
+            "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2042.87,
+            "elapsed_ms": 2149.71,
             "success": true
           },
           {
             "user": "usera@example.com",
             "action": "product_detail",
-            "product_id": 194,
-            "iteration": 5,
+            "product_id": 215,
+            "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2040.16,
+            "elapsed_ms": 2146.09,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 4,
+            "status_code": 200,
+            "elapsed_ms": 2139.43,
             "success": true
           },
           {
             "user": "usera@example.com",
             "action": "view_transactions",
-            "iteration": 5,
+            "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2042.85,
+            "elapsed_ms": 2099.99,
             "success": true
           },
           {
             "user": "userb@example.com",
-            "action": "product_detail",
-            "product_id": 194,
-            "iteration": 5,
+            "action": "view_transactions",
+            "iteration": 4,
             "status_code": 200,
-            "elapsed_ms": 2064.48,
+            "elapsed_ms": 2101.1,
             "success": true
           },
           {
             "user": "userb@example.com",
             "action": "browse_marketplace",
+            "iteration": 4,
+            "status_code": 200,
+            "elapsed_ms": 2108.02,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "browse_marketplace",
             "iteration": 5,
             "status_code": 200,
-            "elapsed_ms": 2028.25,
+            "elapsed_ms": 2133.64,
             "success": true
           },
           {
@@ -397,7 +362,7 @@
             "action": "browse_marketplace",
             "iteration": 5,
             "status_code": 200,
-            "elapsed_ms": 2067.74,
+            "elapsed_ms": 2130.7,
             "success": true
           },
           {
@@ -405,7 +370,34 @@
             "action": "view_transactions",
             "iteration": 5,
             "status_code": 200,
-            "elapsed_ms": 2061.86,
+            "elapsed_ms": 2087.62,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 5,
+            "status_code": 200,
+            "elapsed_ms": 2161.91,
+            "success": true
+          },
+          {
+            "user": "usera@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 5,
+            "status_code": 200,
+            "elapsed_ms": 2110.13,
+            "success": true
+          },
+          {
+            "user": "userc@example.com",
+            "action": "product_detail",
+            "product_id": 215,
+            "iteration": 5,
+            "status_code": 200,
+            "elapsed_ms": 2128.93,
             "success": true
           },
           {
@@ -413,52 +405,33 @@
             "action": "view_transactions",
             "iteration": 5,
             "status_code": 200,
-            "elapsed_ms": 2065.95,
+            "elapsed_ms": 2102.91,
             "success": true
           },
           {
-            "user": "userc@example.com",
+            "user": "usera@example.com",
+            "action": "view_transactions",
+            "iteration": 5,
+            "status_code": 200,
+            "elapsed_ms": 2119.99,
+            "success": true
+          },
+          {
+            "user": "userb@example.com",
             "action": "browse_marketplace",
             "iteration": 5,
             "status_code": 200,
-            "elapsed_ms": 2053.94,
+            "elapsed_ms": 2137.34,
             "success": true
           }
         ],
         "concurrent_writes": [
           {
-            "user": "userc@example.com",
-            "action": "add_product",
-            "title": "ConcTest-T2-User C",
-            "status_code": 200,
-            "elapsed_ms": 4053.77,
-            "success": true,
-            "detail": "success"
-          },
-          {
-            "user": "userc@example.com",
-            "action": "add_product",
-            "title": "ConcTest-T5-User C",
-            "status_code": 200,
-            "elapsed_ms": 4099.78,
-            "success": true,
-            "detail": "success"
-          },
-          {
-            "user": "usera@example.com",
-            "action": "add_product",
-            "title": "ConcTest-T3-User A",
-            "status_code": 200,
-            "elapsed_ms": 4079.17,
-            "success": true,
-            "detail": "success"
-          },
-          {
             "user": "usera@example.com",
             "action": "add_product",
             "title": "ConcTest-T0-User A",
             "status_code": 200,
-            "elapsed_ms": 4092.45,
+            "elapsed_ms": 4175.0,
             "success": true,
             "detail": "success"
           },
@@ -467,7 +440,16 @@
             "action": "add_product",
             "title": "ConcTest-T1-User B",
             "status_code": 200,
-            "elapsed_ms": 4087.17,
+            "elapsed_ms": 4271.43,
+            "success": true,
+            "detail": "success"
+          },
+          {
+            "user": "userc@example.com",
+            "action": "add_product",
+            "title": "ConcTest-T2-User C",
+            "status_code": 200,
+            "elapsed_ms": 4265.2,
             "success": true,
             "detail": "success"
           },
@@ -476,7 +458,25 @@
             "action": "add_product",
             "title": "ConcTest-T4-User B",
             "status_code": 200,
-            "elapsed_ms": 4130.1,
+            "elapsed_ms": 4204.39,
+            "success": true,
+            "detail": "success"
+          },
+          {
+            "user": "usera@example.com",
+            "action": "add_product",
+            "title": "ConcTest-T3-User A",
+            "status_code": 200,
+            "elapsed_ms": 4252.09,
+            "success": true,
+            "detail": "success"
+          },
+          {
+            "user": "userc@example.com",
+            "action": "add_product",
+            "title": "ConcTest-T5-User C",
+            "status_code": 200,
+            "elapsed_ms": 4273.82,
             "success": true,
             "detail": "success"
           }
@@ -485,23 +485,31 @@
     },
     "race_conditions": {
       "race1_multiple_buyers": {
-        "product_id": 201,
+        "product_id": 222,
         "summary": {
           "test": "Race1-MultiplesBuyers",
           "total": 4,
           "successes": 4,
           "failures": 0,
-          "avg_ms": 4120.8,
-          "min_ms": 4113.0,
-          "max_ms": 4127.6
+          "avg_ms": 4295.2,
+          "min_ms": 4229.1,
+          "max_ms": 4363.6
         },
         "raw": [
+          {
+            "email": "userc@example.com",
+            "thread": 1,
+            "status_code": 200,
+            "outcome": "own_product",
+            "elapsed_ms": 4229.12,
+            "success": true
+          },
           {
             "email": "userb@example.com",
             "thread": 0,
             "status_code": 200,
-            "outcome": "duplicate",
-            "elapsed_ms": 4112.97,
+            "outcome": "own_product",
+            "elapsed_ms": 4261.88,
             "success": true
           },
           {
@@ -509,7 +517,7 @@
             "thread": 2,
             "status_code": 200,
             "outcome": "own_product",
-            "elapsed_ms": 4114.93,
+            "elapsed_ms": 4326.17,
             "success": true
           },
           {
@@ -517,82 +525,66 @@
             "thread": 3,
             "status_code": 200,
             "outcome": "own_product",
-            "elapsed_ms": 4127.58,
-            "success": true
-          },
-          {
-            "email": "userc@example.com",
-            "thread": 1,
-            "status_code": 200,
-            "outcome": "own_product",
-            "elapsed_ms": 4127.63,
+            "elapsed_ms": 4363.61,
             "success": true
           }
         ]
       },
       "race2_approval_vs_request": {
-        "product_id": 202,
+        "product_id": 223,
         "summary": {
           "test": "Race2-ApprovalVsRequest",
           "total": 2,
           "successes": 2,
           "failures": 0,
-          "avg_ms": 4108.7,
-          "min_ms": 4106.7,
-          "max_ms": 4110.7
+          "avg_ms": 4138.7,
+          "min_ms": 4130.8,
+          "max_ms": 4146.7
         },
         "raw": [
           {
             "actor": "buyer_c",
             "action": "request_buy",
             "outcome": "unavailable",
-            "elapsed_ms": 4106.71,
+            "elapsed_ms": 4130.75,
             "success": true
           },
           {
             "actor": "seller",
             "action": "approve",
             "success": true,
-            "elapsed_ms": 4110.67
+            "elapsed_ms": 4146.68
           }
         ],
         "outcomes": {
           "buyer_c": {
             "outcome": "unavailable",
-            "elapsed_ms": 4106.71
+            "elapsed_ms": 4130.75
           },
           "seller": {
             "outcome": "approved",
-            "elapsed_ms": 4110.67
+            "elapsed_ms": 4146.68
           }
         }
       },
       "race3_bargain_proposals": {
-        "product_id": 203,
+        "product_id": 224,
         "summary": {
           "test": "Race3-BargainProposals",
           "total": 6,
           "successes": 6,
           "failures": 0,
-          "avg_ms": 4143.0,
-          "min_ms": 4095.2,
-          "max_ms": 4187.5
+          "avg_ms": 4273.6,
+          "min_ms": 4153.3,
+          "max_ms": 4375.9
         },
         "raw": [
           {
-            "user": "User B (Buyer 1)",
-            "price": 320,
-            "thread": 2,
+            "user": "User C (Buyer 2)",
+            "price": 370,
+            "thread": 5,
             "status_code": 200,
-            "elapsed_ms": 4095.25,
-            "success": true
-          },
-          {
-            "user": "User B (Buyer 1)",
-            "price": 300,
-            "thread": 0,
-            "status_code": 200,
-            "elapsed_ms": 4113.47,
+            "elapsed_ms": 4153.34,
             "success": true
           },
           {
@@ -600,15 +592,15 @@
             "price": 360,
             "thread": 4,
             "status_code": 200,
-            "elapsed_ms": 4141.36,
+            "elapsed_ms": 4214.11,
             "success": true
           },
           {
             "user": "User B (Buyer 1)",
-            "price": 310,
-            "thread": 1,
+            "price": 300,
+            "thread": 0,
             "status_code": 200,
-            "elapsed_ms": 4150.83,
+            "elapsed_ms": 4259.28,
             "success": true
           },
           {
@@ -616,15 +608,23 @@
             "price": 350,
             "thread": 3,
             "status_code": 200,
-            "elapsed_ms": 4169.66,
+            "elapsed_ms": 4294.48,
             "success": true
           },
           {
-            "user": "User C (Buyer 2)",
-            "price": 370,
-            "thread": 5,
+            "user": "User B (Buyer 1)",
+            "price": 310,
+            "thread": 1,
             "status_code": 200,
-            "elapsed_ms": 4187.52,
+            "elapsed_ms": 4344.72,
+            "success": true
+          },
+          {
+            "user": "User B (Buyer 1)",
+            "price": 320,
+            "thread": 2,
+            "status_code": 200,
+            "elapsed_ms": 4375.9,
             "success": true
           }
         ]
@@ -636,9 +636,9 @@
         "total": 23,
         "successes": 23,
         "failures": 0,
-        "avg_ms": 3041.6,
+        "avg_ms": 3071.1,
         "min_ms": 0,
-        "max_ms": 4147.0
+        "max_ms": 4183.9
       },
       "raw": [
         {
@@ -647,7 +647,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2040.42
+          "elapsed_ms": 2062.27
         },
         {
           "test": "empty_price",
@@ -655,7 +655,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2053.43
+          "elapsed_ms": 2076.34
         },
         {
           "test": "negative_price",
@@ -663,7 +663,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2039.73
+          "elapsed_ms": 2092.76
         },
         {
           "test": "string_price",
@@ -671,7 +671,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2051.83
+          "elapsed_ms": 2066.31
         },
         {
           "test": "zero_price",
@@ -679,7 +679,7 @@
           "status_code": 200,
           "server_rejected": false,
           "success": true,
-          "elapsed_ms": 4112.84,
+          "elapsed_ms": 4150.11,
           "note": "accepted_by_design"
         },
         {
@@ -688,7 +688,7 @@
           "status_code": 200,
           "server_rejected": false,
           "success": true,
-          "elapsed_ms": 4130.51,
+          "elapsed_ms": 4153.87,
           "note": "accepted_by_design"
         },
         {
@@ -697,7 +697,7 @@
           "status_code": 200,
           "server_rejected": false,
           "success": true,
-          "elapsed_ms": 4102.71,
+          "elapsed_ms": 4126.7,
           "note": "accepted_by_design"
         },
         {
@@ -706,7 +706,7 @@
           "status_code": 200,
           "server_rejected": false,
           "success": true,
-          "elapsed_ms": 4132.11,
+          "elapsed_ms": 4155.41,
           "note": "accepted_by_design"
         },
         {
@@ -715,7 +715,7 @@
           "status_code": 200,
           "server_rejected": false,
           "success": true,
-          "elapsed_ms": 4135.33,
+          "elapsed_ms": 4183.89,
           "note": "accepted_by_design"
         },
         {
@@ -724,7 +724,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4100.73
+          "elapsed_ms": 4157.91
         },
         {
           "test": "nonexistent_product",
@@ -732,7 +732,7 @@
           "status_code": 404,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2042.07
+          "elapsed_ms": 2081.96
         },
         {
           "test": "duplicate_purchase_request",
@@ -740,7 +740,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4146.98
+          "elapsed_ms": 4166.67
         },
         {
           "test": "bad_rating_0",
@@ -748,7 +748,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4088.54
+          "elapsed_ms": 4162.07
         },
         {
           "test": "bad_rating_6",
@@ -756,7 +756,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4083.67
+          "elapsed_ms": 4133.65
         },
         {
           "test": "bad_rating_-1",
@@ -764,7 +764,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4085.61
+          "elapsed_ms": 4138.28
         },
         {
           "test": "bad_rating_abc",
@@ -772,7 +772,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4097.86
+          "elapsed_ms": 4138.68
         },
         {
           "test": "bad_rating_empty",
@@ -780,7 +780,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 4072.43
+          "elapsed_ms": 4113.6
         },
         {
           "test": "auth_wrong_password",
@@ -788,7 +788,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2214.04
+          "elapsed_ms": 2268.56
         },
         {
           "test": "auth_empty_email",
@@ -796,7 +796,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2037.63
+          "elapsed_ms": 2050.88
         },
         {
           "test": "auth_empty_password",
@@ -804,7 +804,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2038.13
+          "elapsed_ms": 2039.14
         },
         {
           "test": "auth_invalid_email",
@@ -812,7 +812,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2072.99
+          "elapsed_ms": 2057.86
         },
         {
           "test": "auth_sql_in_email",
@@ -820,7 +820,7 @@
           "status_code": 200,
           "server_rejected": true,
           "success": true,
-          "elapsed_ms": 2076.86
+          "elapsed_ms": 2059.2
         },
         {
           "test": "connection_abort_recovery",
@@ -841,12 +841,12 @@
           {
             "name": "A1 \u2013 Failed add creates no record",
             "passed": true,
-            "detail": "before=156 after=156 title_found=False"
+            "detail": "before=172 after=172 title_found=False"
           },
           {
             "name": "A2 \u2013 Committed add is immediately visible",
             "passed": true,
-            "detail": "'ATOM-OK-1775381383' in marketplace: True"
+            "detail": "'ATOM-OK-1775389721' in marketplace: True"
           },
           {
             "name": "A3 \u2013 Approval atomically delists + creates txn",
@@ -888,7 +888,7 @@
           {
             "name": "I1 \u2013 Concurrent reads consistent",
             "passed": true,
-            "detail": "A={'status': 200, 'count': 204} B={'status': 200, 'count': 204}"
+            "detail": "A={'status': 200, 'count': 223} B={'status': 200, 'count': 223}"
           },
           {
             "name": "I2 \u2013 Session isolation",
@@ -898,7 +898,7 @@
           {
             "name": "I3 \u2013 Concurrent adds don't corrupt listings",
             "passed": true,
-            "detail": "{'UserB': {'status': 200, 'visible': True}, 'UserA': {'status': 200, 'visible': True}}"
+            "detail": "{'UserA': {'status': 200, 'visible': True}, 'UserB': {'status': 200, 'visible': True}}"
           }
         ]
       },
@@ -909,7 +909,7 @@
           {
             "name": "D1 \u2013 Write visible from fresh session immediately",
             "passed": true,
-            "detail": "title='DUR-TEST-1775381471' found_in_marketplace=True"
+            "detail": "title='DUR-TEST-1775389811' found_in_marketplace=True"
           },
           {
             "name": "D2 \u2013 Data persists after logout/login cycle",

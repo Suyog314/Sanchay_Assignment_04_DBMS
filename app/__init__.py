@@ -1,4 +1,14 @@
-from flask import Flask, render_template, session, request,flash,redirect, url_for
+# =============================================================================
+# app/__init__.py  –  Application factory (MODIFIED for Assignment 4)
+#
+# CHANGES FROM ASSIGNMENT 3:
+#   + Import and register sharded_products_bp
+#   + Import and register sharded_txns_bp
+#   + Import and register sharded_admin_bp
+#   All existing blueprints are UNCHANGED.
+# =============================================================================
+
+from flask import Flask, render_template, session, request, flash, redirect, url_for
 from flask_bcrypt import Bcrypt
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError, OperationalError
 from .models import db, Chat, Notification, Log
@@ -11,8 +21,12 @@ from .routes.demands      import demands_bp
 from .routes.admin        import admin_bp
 from .routes.transactions import transactions_bp
 from .routes.notifications import notifs_bp
-from .routes.benchmark     import bench_bp
-# import flash
+from .routes.benchmark    import bench_bp
+
+# ── Assignment 4: Shard-aware blueprints ──────────────────────────────────────
+from .routes.sharded_products     import sharded_products_bp
+from .routes.sharded_transactions import sharded_txns_bp
+from .routes.sharded_admin        import sharded_admin_bp
 
 bcrypt = Bcrypt()
 
@@ -25,7 +39,6 @@ def log_db_error(error_type: str, description: str, path: str = None, user_id: i
         db.session.add(entry)
         db.session.commit()
     except Exception:
-        # If even logging fails, just print
         print(f"Database error logging failed: {description}")
 
 
@@ -41,6 +54,7 @@ def create_app():
         db.create_all()
     auth_bcrypt.init_app(app)
 
+    # ── Existing blueprints (unchanged) ──────────────────────────────────────
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(products_bp)
@@ -51,7 +65,14 @@ def create_app():
     app.register_blueprint(notifs_bp)
     app.register_blueprint(bench_bp)
 
-    # ── Context processor: unread messages + unread notifications ──
+    # ── Assignment 4: Shard blueprints ───────────────────────────────────────
+    # All routes are prefixed with /shard/ so they coexist alongside the
+    # original routes without any conflicts.
+    app.register_blueprint(sharded_products_bp)      # /shard/products, /shard/marketplace
+    app.register_blueprint(sharded_txns_bp)          # /shard/transactions
+    app.register_blueprint(sharded_admin_bp)         # /shard/admin/*
+
+    # ── Context processor ────────────────────────────────────────────────────
     @app.context_processor
     def inject_counts():
         msg_count   = 0
@@ -68,7 +89,7 @@ def create_app():
                 log_db_error('DB_QUERY_ERROR', f"Context processor query failed: {str(e)}", request.path, session.get('member_id'))
         return dict(unread_count=msg_count, notif_count=notif_count)
 
-    # ── Database error handlers ──
+    # ── Database error handlers (unchanged) ──────────────────────────────────
     @app.errorhandler(SQLAlchemyError)
     def handle_sqlalchemy_error(e):
         db.session.rollback()
@@ -98,7 +119,7 @@ def create_app():
 
     @app.errorhandler(500)
     def server_error(e):
-        log_db_error('INTERNAL_SERVER_ERROR', f"500 error occurred", request.path, session.get('member_id'))
+        log_db_error('INTERNAL_SERVER_ERROR', "500 error occurred", request.path, session.get('member_id'))
         return render_template('500.html'), 500
 
     with app.app_context():

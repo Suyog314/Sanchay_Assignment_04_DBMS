@@ -6,12 +6,12 @@
       {
         "name": "A1 \u2013 Failed add creates no record",
         "passed": true,
-        "detail": "before=156 after=156 title_found=False"
+        "detail": "before=172 after=172 title_found=False"
       },
       {
         "name": "A2 \u2013 Committed add is immediately visible",
         "passed": true,
-        "detail": "'ATOM-OK-1775381383' in marketplace: True"
+        "detail": "'ATOM-OK-1775389721' in marketplace: True"
       },
       {
         "name": "A3 \u2013 Approval atomically delists + creates txn",
@@ -53,7 +53,7 @@
       {
         "name": "I1 \u2013 Concurrent reads consistent",
         "passed": true,
-        "detail": "A={'status': 200, 'count': 204} B={'status': 200, 'count': 204}"
+        "detail": "A={'status': 200, 'count': 223} B={'status': 200, 'count': 223}"
       },
       {
         "name": "I2 \u2013 Session isolation",
@@ -63,7 +63,7 @@
       {
         "name": "I3 \u2013 Concurrent adds don't corrupt listings",
         "passed": true,
-        "detail": "{'UserB': {'status': 200, 'visible': True}, 'UserA': {'status': 200, 'visible': True}}"
+        "detail": "{'UserA': {'status': 200, 'visible': True}, 'UserB': {'status': 200, 'visible': True}}"
       }
     ]
   },
@@ -74,7 +74,7 @@
       {
         "name": "D1 \u2013 Write visible from fresh session immediately",
         "passed": true,
-        "detail": "title='DUR-TEST-1775381471' found_in_marketplace=True"
+        "detail": "title='DUR-TEST-1775389811' found_in_marketplace=True"
       },
       {
         "name": "D2 \u2013 Data persists after logout/login cycle",

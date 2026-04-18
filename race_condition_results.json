@@ -1,22 +1,30 @@
 {
   "race1_multiple_buyers": {
-    "product_id": 201,
+    "product_id": 222,
     "summary": {
       "test": "Race1-MultiplesBuyers",
       "total": 4,
       "successes": 4,
       "failures": 0,
-      "avg_ms": 4120.8,
-      "min_ms": 4113.0,
-      "max_ms": 4127.6
+      "avg_ms": 4295.2,
+      "min_ms": 4229.1,
+      "max_ms": 4363.6
     },
     "raw": [
+      {
+        "email": "userc@example.com",
+        "thread": 1,
+        "status_code": 200,
+        "outcome": "own_product",
+        "elapsed_ms": 4229.12,
+        "success": true
+      },
       {
         "email": "userb@example.com",
         "thread": 0,
         "status_code": 200,
-        "outcome": "duplicate",
-        "elapsed_ms": 4112.97,
+        "outcome": "own_product",
+        "elapsed_ms": 4261.88,
         "success": true
       },
       {
@@ -24,7 +32,7 @@
         "thread": 2,
         "status_code": 200,
         "outcome": "own_product",
-        "elapsed_ms": 4114.93,
+        "elapsed_ms": 4326.17,
         "success": true
       },
       {
@@ -32,82 +40,66 @@
         "thread": 3,
         "status_code": 200,
         "outcome": "own_product",
-        "elapsed_ms": 4127.58,
-        "success": true
-      },
-      {
-        "email": "userc@example.com",
-        "thread": 1,
-        "status_code": 200,
-        "outcome": "own_product",
-        "elapsed_ms": 4127.63,
+        "elapsed_ms": 4363.61,
         "success": true
       }
     ]
   },
   "race2_approval_vs_request": {
-    "product_id": 202,
+    "product_id": 223,
     "summary": {
       "test": "Race2-ApprovalVsRequest",
       "total": 2,
       "successes": 2,
       "failures": 0,
-      "avg_ms": 4108.7,
-      "min_ms": 4106.7,
-      "max_ms": 4110.7
+      "avg_ms": 4138.7,
+      "min_ms": 4130.8,
+      "max_ms": 4146.7
     },
     "raw": [
       {
         "actor": "buyer_c",
         "action": "request_buy",
         "outcome": "unavailable",
-        "elapsed_ms": 4106.71,
+        "elapsed_ms": 4130.75,
         "success": true
       },
       {
         "actor": "seller",
         "action": "approve",
         "success": true,
-        "elapsed_ms": 4110.67
+        "elapsed_ms": 4146.68
       }
     ],
     "outcomes": {
       "buyer_c": {
         "outcome": "unavailable",
-        "elapsed_ms": 4106.71
+        "elapsed_ms": 4130.75
       },
       "seller": {
         "outcome": "approved",
-        "elapsed_ms": 4110.67
+        "elapsed_ms": 4146.68
       }
     }
   },
   "race3_bargain_proposals": {
-    "product_id": 203,
+    "product_id": 224,
     "summary": {
       "test": "Race3-BargainProposals",
       "total": 6,
       "successes": 6,
       "failures": 0,
-      "avg_ms": 4143.0,
-      "min_ms": 4095.2,
-      "max_ms": 4187.5
+      "avg_ms": 4273.6,
+      "min_ms": 4153.3,
+      "max_ms": 4375.9
     },
     "raw": [
       {
-        "user": "User B (Buyer 1)",
-        "price": 320,
-        "thread": 2,
+        "user": "User C (Buyer 2)",
+        "price": 370,
+        "thread": 5,
         "status_code": 200,
-        "elapsed_ms": 4095.25,
-        "success": true
-      },
-      {
-        "user": "User B (Buyer 1)",
-        "price": 300,
-        "thread": 0,
-        "status_code": 200,
-        "elapsed_ms": 4113.47,
+        "elapsed_ms": 4153.34,
         "success": true
       },
       {
@@ -115,15 +107,15 @@
         "price": 360,
         "thread": 4,
         "status_code": 200,
-        "elapsed_ms": 4141.36,
+        "elapsed_ms": 4214.11,
         "success": true
       },
       {
         "user": "User B (Buyer 1)",
-        "price": 310,
-        "thread": 1,
+        "price": 300,
+        "thread": 0,
         "status_code": 200,
-        "elapsed_ms": 4150.83,
+        "elapsed_ms": 4259.28,
         "success": true
       },
       {
@@ -131,15 +123,23 @@
         "price": 350,
         "thread": 3,
         "status_code": 200,
-        "elapsed_ms": 4169.66,
+        "elapsed_ms": 4294.48,
         "success": true
       },
       {
-        "user": "User C (Buyer 2)",
-        "price": 370,
-        "thread": 5,
+        "user": "User B (Buyer 1)",
+        "price": 310,
+        "thread": 1,
         "status_code": 200,
-        "elapsed_ms": 4187.52,
+        "elapsed_ms": 4344.72,
+        "success": true
+      },
+      {
+        "user": "User B (Buyer 1)",
+        "price": 320,
+        "thread": 2,
+        "status_code": 200,
+        "elapsed_ms": 4375.9,
         "success": true
       }
     ]

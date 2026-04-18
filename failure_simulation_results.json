@@ -4,9 +4,9 @@
     "total": 23,
     "successes": 23,
     "failures": 0,
-    "avg_ms": 3041.6,
+    "avg_ms": 3071.1,
     "min_ms": 0,
-    "max_ms": 4147.0
+    "max_ms": 4183.9
   },
   "raw": [
     {
@@ -15,7 +15,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2040.42
+      "elapsed_ms": 2062.27
     },
     {
       "test": "empty_price",
@@ -23,7 +23,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2053.43
+      "elapsed_ms": 2076.34
     },
     {
       "test": "negative_price",
@@ -31,7 +31,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2039.73
+      "elapsed_ms": 2092.76
     },
     {
       "test": "string_price",
@@ -39,7 +39,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2051.83
+      "elapsed_ms": 2066.31
     },
     {
       "test": "zero_price",
@@ -47,7 +47,7 @@
       "status_code": 200,
       "server_rejected": false,
       "success": true,
-      "elapsed_ms": 4112.84,
+      "elapsed_ms": 4150.11,
       "note": "accepted_by_design"
     },
     {
@@ -56,7 +56,7 @@
       "status_code": 200,
       "server_rejected": false,
       "success": true,
-      "elapsed_ms": 4130.51,
+      "elapsed_ms": 4153.87,
       "note": "accepted_by_design"
     },
     {
@@ -65,7 +65,7 @@
       "status_code": 200,
       "server_rejected": false,
       "success": true,
-      "elapsed_ms": 4102.71,
+      "elapsed_ms": 4126.7,
       "note": "accepted_by_design"
     },
     {
@@ -74,7 +74,7 @@
       "status_code": 200,
       "server_rejected": false,
       "success": true,
-      "elapsed_ms": 4132.11,
+      "elapsed_ms": 4155.41,
       "note": "accepted_by_design"
     },
     {
@@ -83,7 +83,7 @@
       "status_code": 200,
       "server_rejected": false,
       "success": true,
-      "elapsed_ms": 4135.33,
+      "elapsed_ms": 4183.89,
       "note": "accepted_by_design"
     },
     {
@@ -92,7 +92,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4100.73
+      "elapsed_ms": 4157.91
     },
     {
       "test": "nonexistent_product",
@@ -100,7 +100,7 @@
       "status_code": 404,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2042.07
+      "elapsed_ms": 2081.96
     },
     {
       "test": "duplicate_purchase_request",
@@ -108,7 +108,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4146.98
+      "elapsed_ms": 4166.67
     },
     {
       "test": "bad_rating_0",
@@ -116,7 +116,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4088.54
+      "elapsed_ms": 4162.07
     },
     {
       "test": "bad_rating_6",
@@ -124,7 +124,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4083.67
+      "elapsed_ms": 4133.65
     },
     {
       "test": "bad_rating_-1",
@@ -132,7 +132,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4085.61
+      "elapsed_ms": 4138.28
     },
     {
       "test": "bad_rating_abc",
@@ -140,7 +140,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4097.86
+      "elapsed_ms": 4138.68
     },
     {
       "test": "bad_rating_empty",
@@ -148,7 +148,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 4072.43
+      "elapsed_ms": 4113.6
     },
     {
       "test": "auth_wrong_password",
@@ -156,7 +156,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2214.04
+      "elapsed_ms": 2268.56
     },
     {
       "test": "auth_empty_email",
@@ -164,7 +164,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2037.63
+      "elapsed_ms": 2050.88
     },
     {
       "test": "auth_empty_password",
@@ -172,7 +172,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2038.13
+      "elapsed_ms": 2039.14
     },
     {
       "test": "auth_invalid_email",
@@ -180,7 +180,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2072.99
+      "elapsed_ms": 2057.86
     },
     {
       "test": "auth_sql_in_email",
@@ -188,7 +188,7 @@
       "status_code": 200,
       "server_rejected": true,
       "success": true,
-      "elapsed_ms": 2076.86
+      "elapsed_ms": 2059.2
     },
     {
       "test": "connection_abort_recovery",
